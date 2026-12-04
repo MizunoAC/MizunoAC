@@ -87,16 +87,16 @@ flowchart LR
 ```
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
+<tr>
+<td width="50%" valign="top">
 
 ### ⚙️ [FSP-API](https://github.com/MizunoAC/FSP-API)
 REST API with **CQRS**, **JWT RS256** auth, an admin moderation flow, species catalog, sighting maps and PDF generation. Dockerized, with CI on GitHub Actions and 64+ commits of history.
 
 `.NET 9` `MediatR` `SQL Server` `Docker` `Swagger`
 
-    </td>
-    <td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 ### 🖼️ [FSP-ImagenVisualizer](https://github.com/MizunoAC/FSP-ImagenVisualizer)
 Admin-only image gallery built to browse hundreds of sighting photos.
@@ -110,10 +110,10 @@ Admin-only image gallery built to browse hundreds of sighting photos.
 
 `ASP.NET Core MVC` `.NET 8` `JWT`
 
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
 ### 📱 fsp-mobile *(in progress)*
 Mobile client for reporting sightings, built from scratch with a nature-inspired green UI.
@@ -124,16 +124,16 @@ Mobile client for reporting sightings, built from scratch with a nature-inspired
 
 `React Native` `Expo` `TypeScript`
 
-    </td>
-    <td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 ### 🧪 [proyectoFIonic](https://github.com/MizunoAC/proyectoFIonic)
 First mobile prototype of the platform.
 
 `Ionic` `TypeScript`
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 Supporting tools: C# console apps that bulk-upload images to the API.
@@ -147,7 +147,7 @@ Supporting tools: C# console apps that bulk-upload images to the API.
 ```mermaid
 flowchart LR
     A[📱 Mobile app<br/>planned] --> S
-    S[🛒 Krampus<br/>Store API] --> DB[(🗄️ GuildKrampus<br/>SQL Server)]
+    S[🛒 Krampus<br/>Store API] --> DB[(🗄️ Krampus<br/>SQL Server)]
     S -->|payment requests| PAY[💳 Payments API<br/>planned]
     PAY --> ST[Stripe]
     S -.uses.-> L[🧩 Krampus.cqrs]
@@ -155,8 +155,8 @@ flowchart LR
 ```
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
+<tr>
+<td width="50%" valign="top">
 
 ### 🛒 [Krampus](https://github.com/MizunoAC/Krampus) *(in progress)*
 Store API built with **Clean Architecture** (Domain, Application, Infrastructure, API) and **EF Core 10** on a database-first SQL Server schema.
@@ -170,8 +170,8 @@ Store API built with **Clean Architecture** (Domain, Application, Infrastructure
 
 `.NET 10` `EF Core` `SQL Server` `CQRS` `Swagger`
 
-    </td>
-    <td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 ### 🧩 [Krampus.cqrs](https://github.com/MizunoAC/Krampus-cqrs)
 A simple, dependency-light CQRS library written from scratch as a lightweight alternative to MediatR: commands, queries, handlers, a dispatcher with automatic handler registration, and pipeline behaviors.
@@ -183,8 +183,8 @@ A simple, dependency-light CQRS library written from scratch as a lightweight al
 
 `.NET 8` `.NET 10` `DI` `NuGet-ready`
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 ---
