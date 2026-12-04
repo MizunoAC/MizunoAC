@@ -10,7 +10,7 @@
 
 ![Profile views](https://komarev.com/ghpvc/?username=MizunoAC&label=Profile+views&color=00622B&style=for-the-badge)
 ![Followers](https://img.shields.io/github/followers/MizunoAC?label=Followers&style=for-the-badge&color=00A84F&logo=github)
-![Repos](https://img.shields.io/badge/Public_repos-3-007F3A?style=for-the-badge&logo=github)
+![Repos](https://img.shields.io/badge/Public_repos-5-007F3A?style=for-the-badge&logo=github)
 
 </div>
 
@@ -25,7 +25,7 @@ var ulises = new Developer
     Focus        = new[] { "Payment systems", "Notification services", "RESTful APIs" },
     Architecture = new[] { "Clean Architecture", "CQRS", "Microservices" },
     Database     = "SQL Server (EF Core + ADO.NET + stored procedures)",
-    Currently    = "Building a wildlife-tracking platform end to end 🌿",
+    Currently    = "Building a wildlife-tracking platform and a fantasy marketplace 🌿🗡️",
     Learning     = "React Native + Expo",
     Philosophy   = "Make it work, make it secure, make it maintainable."
 };
@@ -61,11 +61,11 @@ var ulises = new Developer
 
 | 🧩 Area | 🔧 What I use |
 |---|---|
-| **Backend** | ASP.NET Core Web API & MVC · MediatR (CQRS) · Clean Architecture · Dependency Injection · NLog |
-| **APIs** | RESTful design · DTOs · Request validation · Optional parameter handling · Structured error responses |
+| **Backend** | ASP.NET Core Web API & MVC · MediatR and a custom CQRS library ([Krampus.cqrs](https://github.com/MizunoAC/Krampus-cqrs)) · Clean Architecture · Dependency Injection · NLog |
+| **APIs** | RESTful design · DTOs · Request validation · Optional parameter handling · Structured error responses · Global exception handling |
 | **Data** | SQL Server · Entity Framework Core · ADO.NET · Stored procedures · Query optimization (`EXISTS` over subqueries) |
 | **Payments** | Stripe · Google Pay · Secure token handling · Server-side payment flow |
-| **Security** | JWT RS256 (access + refresh) · Role-based auth · BCrypt · Public/private key signing |
+| **Security** | JWT RS256 (access + refresh) · Role-based auth · BCrypt · PBKDF2 + pepper · Public/private key signing |
 | **Integrations** | Twilio SMS · SendGrid & SMTP · RazorEngine templates · PuppeteerSharp (PDF) |
 | **Workflow** | Git branching strategies · Conflict resolution · Remote sync · Docker · CI with GitHub Actions |
 | **Mobile** | React Native · Expo Router · Ionic |
@@ -137,6 +137,55 @@ First mobile prototype of the platform.
 </table>
 
 Supporting tools: C# console apps that bulk-upload images to the API.
+
+---
+
+## 🗡️ Featured project: Krampus
+
+> A fantasy-themed marketplace where people list and sell items, with Stripe payments. Built database-first on SQL Server, split into a Store API and a dedicated Payments API so the payments service can be reused in other projects.
+
+```mermaid
+flowchart LR
+    A[📱 Mobile app<br/>planned] --> S
+    S[🛒 Krampus<br/>Store API] --> DB[(🗄️ GuildKrampus<br/>SQL Server)]
+    S -->|payment requests| PAY[💳 Payments API<br/>planned]
+    PAY --> ST[Stripe]
+    S -.uses.-> L[🧩 Krampus.cqrs]
+    PAY -.uses.-> L
+```
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+### 🛒 [Krampus](https://github.com/MizunoAC/Krampus) *(in progress)*
+Store API built with **Clean Architecture** (Domain, Application, Infrastructure, API) and **EF Core 10** on a database-first SQL Server schema.
+
+- ✅ Schema design: users, sellers, items, orders, commissions, payments
+- ✅ User registration with **PBKDF2 + pepper** password hashing
+- ✅ Global exception handling with a uniform JSON response
+- ✅ Transaction pipeline behavior for commands
+- 🚧 Login and JWT
+- 🔜 Items, orders and the Payments API with Stripe
+
+`.NET 10` `EF Core` `SQL Server` `CQRS` `Swagger`
+
+    </td>
+    <td width="50%" valign="top">
+
+### 🧩 [Krampus.cqrs](https://github.com/MizunoAC/Krampus-cqrs)
+A simple, dependency-light CQRS library written from scratch as a lightweight alternative to MediatR: commands, queries, handlers, a dispatcher with automatic handler registration, and pipeline behaviors.
+
+- ✅ One handler per request, duplicates fail fast
+- ✅ Cached typed invokers, no per-call reflection cost
+- ✅ Pipeline behaviors for cross-cutting concerns
+- ➖ Intentionally no notifications or streaming
+
+`.NET 8` `.NET 10` `DI` `NuGet-ready`
+
+    </td>
+  </tr>
+</table>
 
 ---
 
